@@ -1,0 +1,11 @@
+{
+  "name": "wum/briefbogen-generator",
+  "description": "Briefbogen-Generator (PDF via mPDF, Word via PHPWord, Konvertierung via Gotenberg)",
+  "type": "project",
+  "require": {
+    "php": ">=8.2",
+    "mpdf/mpdf": "^8.2",
+    "phpoffice/phpword": "^1.3"
+  },
+  "config": { "optimize-autoloader": true, "platform": { "php": "8.4" } }
+}

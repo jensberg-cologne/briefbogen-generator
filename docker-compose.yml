@@ -1,0 +1,27 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8989:80"
+    environment:
+      GOTENBERG_URL: "http://gotenberg:3000"
+      DB_FILE: "/var/www/html/data/briefbogen.sqlite"
+      # Optional: Verwaltungsseite per Passwort schützen
+      ADMIN_USER: ""
+      ADMIN_PASS: ""
+    volumes:
+      - dbdata:/var/www/html/data
+    depends_on:
+      - gotenberg
+    restart: unless-stopped
+
+  gotenberg:
+    image: gotenberg/gotenberg:8
+    # Nicht nach außen veröffentlichen – nur das Web-Backend im Compose-Netz nutzt Gotenberg
+    command:
+      - "gotenberg"
+      - "--api-timeout=60s"
+    restart: unless-stopped
+
+volumes:
+  dbdata:
